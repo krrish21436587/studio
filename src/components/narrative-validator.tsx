@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import React, { useState, useEffect, useRef, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { runAnalysis } from '@/app/actions';
 import type { AnalysisState, AnalysisResult, ClaimAnalysis } from '@/lib/types';
 import { useToast } from "@/hooks/use-toast";
@@ -148,7 +148,7 @@ const ClaimAnalysisItem = ({ analysis }: { analysis: ClaimAnalysis }) => (
 
 
 export default function NarrativeValidator() {
-  const [state, formAction] = useFormState(runAnalysis, initialState);
+  const [state, formAction] = useActionState(runAnalysis, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   const [fileNames, setFileNames] = useState({ novel: '', backstory: '' });
