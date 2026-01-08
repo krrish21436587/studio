@@ -225,9 +225,6 @@ export default function NarrativeValidator() {
           </CardFooter>
         </form>
       </Card>
-      <p className="text-xs text-center text-muted-foreground mt-4">
-        Hackathon Project | Kharagpur Data Science Hackathon 2026
-      </p>
     </div>
   );
 }
